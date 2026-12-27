@@ -26,7 +26,7 @@ def test_no_upstream_skill_refs():
     assert bad == []
 
 
-IDENTITY = re.compile(r"git commit|git push|git tag|gh pr comment|Co-Authored-By", re.I)
+IDENTITY = re.compile(r"git commit|git push|git tag|gh issue comment|Co-Authored-By", re.I)
 
 
 def test_no_identity_instructions():
@@ -41,6 +41,12 @@ def test_no_identity_instructions():
 def test_approval_rule_present():
     for name in ("using-sidekick", "running-plans"):
         assert "that request is the approval" in text(ROOT / "skills" / name / "SKILL.md"), name
+
+
+def test_pr_posts_can_be_approved():
+    for name in ("using-sidekick", "running-plans", "receiving-code-review"):
+        assert "comment, a review, or a thread reply on a pull request" in \
+            text(ROOT / "skills" / name / "SKILL.md"), name
 
 
 REPO_NAMES = re.compile(r"\b(BVC|bvc|Stratum|AMML|amml|Minecraft|levi-\w+)\b")

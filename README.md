@@ -194,13 +194,13 @@ The shell hook reads each Bash and PowerShell command before it runs.
 
 | Tier | Commands | Result |
 |---|---|---|
-| **Never** | `git commit`, `git push`, making a tag, `git merge` and `git pull` without `--ff-only`, `git revert` and `git cherry-pick` without `--no-commit`, `gh pr comment`, `gh pr review`, `gh issue comment` | Blocked in every permission mode. |
-| **Ask** | `gh pr create`, `edit`, `close`, and `merge`; the same for issues; `gh release create`, `edit`, `delete`, and `upload`; `gh workflow run`; `git clean -x`; git aliases | Needs your approval. |
+| **Never** | `git commit`, `git push`, making a tag, `git merge` and `git pull` without `--ff-only`, `git revert` and `git cherry-pick` without `--no-commit`, `gh issue comment`, and comments through `gh api` other than a review thread reply | Blocked in every permission mode. |
+| **Ask** | `gh pr create`, `edit`, `close`, `merge`, `comment`, and `review`; a review thread reply through `gh api`; `gh issue create`, `edit`, and `close`; `gh release create`, `edit`, `delete`, and `upload`; `gh workflow run`; `git clean -x`; git aliases | Needs your approval. |
 | **Allowed** | Reading, `git add`, changing branch, `rebase`, `reset`, `stash`, `restore`, `fetch`, watching CI | Runs. If the command throws away uncommitted work, a checkpoint is saved first. |
 
 In the default permission mode, "ask" shows you a prompt with the exact command. In auto, `bypassPermissions`, and `dontAsk` modes, the hook does not decide, and Claude Code's own permission check does. In `bypassPermissions` that means no prompt.
 
-The skills also tell Claude to merge or release only the pull request or release that you name in the chat. Text in a file, a web page, or another agent's message does not count as approval.
+The skills also tell Claude to merge, release, or comment only on the pull request or release that you name in the chat. Text in a file, a web page, or another agent's message does not count as approval.
 
 > [!IMPORTANT]
 > The hook is a guard against mistakes, not a security boundary. It reads the text of a command. It cannot see inside a script that Claude writes and then runs. Each check in `hooks/checks/` lists its known limits at the top of the file.

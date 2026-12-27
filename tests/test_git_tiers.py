@@ -38,8 +38,6 @@ TABLE = [
     ("git cherry-pick abc", D),
     ("git cherry-pick --continue", D),
     ("git pull", D),
-    ("gh pr comment 3 -b x", D),
-    ("gh pr review 3 --approve", D),
     ("gh issue comment 3 -b x", D),
     ("gh discussion comment 3 -b x", D),
     ("gh pr close 3 --comment x", D),
@@ -96,8 +94,8 @@ TABLE = [
     ("git submodule foreach 'git push'", D),
     ("git bisect run git commit -m x", D),
     # --- B4 gh flag before the verb
-    ("gh pr -R o/r comment 3 -b hi", D),
-    ("gh pr --repo o/r review 3 --approve", D),
+    ("gh pr -R o/r comment 3 -b hi", A),
+    ("gh pr --repo o/r review 3 --approve", A),
     ("gh issue -R o/r comment 3 -b hi", D),
     # --- S2 more git commands that write
     ("git update-ref refs/tags/v1 HEAD", D),
@@ -169,6 +167,28 @@ TABLE = [
     ("git svn fetch", A),
     ("git subtree pull --prefix=x origin main", A),
     ("gh pr create --fill", A),
+    # a PR comment, a PR review and a thread reply can be approved; issue comments and
+    # other comments through gh api cannot
+    ("gh pr comment 3 -b x", A),
+    ("gh pr comment 3 --attach './shot.png#The new page'", A),
+    ("gh pr comment 3 --delete-last --yes", A),
+    ("gh pr comment 3 -b --help", A),
+    ("gh pr comment 3 -b x && git push", D),
+    ("gh pr review 3 --approve", A),
+    ("gh pr review 3 --comment -b x --attach ./shot.png", A),
+    ("gh pr review 3 -c -b x && git push", D),
+    ("gh pr review --help", N),
+    ("gh api repos/o/r/pulls/3/comments/55/replies -f body=x", A),
+    ("gh api -X POST '/repos/{owner}/{repo}/pulls/3/comments/55/replies' -f body=x", A),
+    ("gh api repos/o/r/pulls/3/comments/55/replies", N),
+    ("gh api repos/o/r/pulls/3/comments -f body=x", D),
+    ("gh api repos/o/r/pulls/3/reviews -f body=x", D),
+    ("gh api -X PATCH repos/o/r/pulls/comments/55 -f body=x", D),
+    ("gh api repos/o/r/issues/3/comments?x=/pulls/3/comments/55/replies -f body=x", D),
+    ("gh api repos/o/r/pulls/3/comments/55/replies/../../../reviews -f body=x", D),
+    ("gh pr comment --help", N),
+    ("gh pr comment -h", N),
+    ("gh pr comment --help > out.txt", N),
     ("gh pr merge 3", A),
     ("gh pr edit 3 --body x", A),
     ("gh pr close 3", A),
@@ -351,7 +371,7 @@ TABLE = [
     ("gh alias set x 'pr comment'", A),
     ("gh gist create a.txt", A),
     ("git.cmd push", D),
-    ("gh.cmd pr comment 3 -b x", D),
+    ("gh.cmd pr comment 3 -b x", A),
     ("C:\\x\\git.bat push", D),
     # --- parse failure with lenient result allow
     ('echo "oops', N),
@@ -502,6 +522,13 @@ def test_entry_never_denies(tool, tmp_path):
     assert h["hookEventName"] == "PreToolUse"
     assert h["permissionDecision"] == "deny"
     assert "theirs alone" in h["permissionDecisionReason"]
+
+
+def test_denied_api_comment_names_the_approved_way(tmp_path):
+    out = run_hook(hook_for("gh api repos/o/r/issues/3/comments -f body=x"), tmp_path)
+    assert decision(out) == "deny"
+    reason = out["hookSpecificOutput"]["permissionDecisionReason"]
+    assert "gh pr comment" in reason and "gh pr review" in reason and "/replies" in reason
 
 
 def test_entry_ask(tmp_path):

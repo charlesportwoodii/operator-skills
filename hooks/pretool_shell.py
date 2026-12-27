@@ -13,7 +13,7 @@ nothing and log one line. Everything, imports included, sits inside this net.
 Permission mode: modes auto, bypassPermissions and dontAsk cannot show an "ask" to the
 operator. In those modes the hook gives no decision for a final "ask", and Claude Code's
 own permission flow decides (the auto-mode check, the dontAsk allowlist). A "deny" (commit,
-push, tag, posting as the operator) stays a deny in every mode. Other modes keep "ask". Each
+push, tag, an issue comment) stays a deny in every mode. Other modes keep "ask". Each
 ask, or ask that passes, adds one line to <state_root>/hooklog/<date>.log.
 
 Checkpoint before a wipe: when the command is not denied and holds a git command that

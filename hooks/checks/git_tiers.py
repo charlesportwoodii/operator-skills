@@ -40,8 +40,11 @@ def never_reason(tokens: list[str]) -> str:
     if len(part) > _REASON_CUT:
         part = part[:_REASON_CUT] + "..."
     return (f"Nothing in this command ran. The blocked part is: {part}. "
-            "Commit, push, tag, and posting as the operator are theirs alone. "
-            "Put what they need in the hand-over.")
+            "Commit, push, tag, and issue comments are theirs alone. "
+            "If the operator asked in the chat for a post on a pull request, use gh pr comment "
+            "or gh pr review (--attach adds an image), or for a reply in a review thread "
+            "gh api repos/OWNER/REPO/pulls/N/comments/ID/replies -f body=TEXT. "
+            "Otherwise put what they need in the hand-over.")
 
 
 def ask_reason(tokens: list[str]) -> str:
@@ -254,6 +257,9 @@ _RELEASE_PATH = re.compile(
 _REPO_PREFIX = re.compile(
     r"(?:https?://[^/]+/(?:api/v3/)?|/)?(?:repos/[^/]+/[^/]+|repositories/\d+)/")
 
+# A reply in an existing review thread: the one gh api comment the operator can approve.
+_THREAD_REPLY = re.compile(r"pulls/\d+/comments/\d+/replies/?")
+
 
 def _gh_api(a: list[str]) -> str:
     method = None
@@ -306,7 +312,9 @@ def _gh_api(a: list[str]) -> str:
         return "ask" if re.search(r"(comments|reviews)", path) else "allow"
     if not mutating:
         return "allow"
-    # posting a comment or review is never; creating or editing an issue asks
+    if _THREAD_REPLY.fullmatch(path):
+        return "ask"
+    # any other comment or review here is never; creating or editing an issue asks
     return "never" if re.search(r"(comments|reviews)", path) else "ask"
 
 
@@ -334,6 +342,10 @@ def _gh(args: list[str]) -> str:
             verb = a[i]
             break
     if sub in ("pr", "issue", "discussion"):
+        if sub == "pr" and verb in ("comment", "review"):
+            # the operator can approve these; their help posts nothing
+            only_help = _drop_redirects(a[i + 1:]) in (["--help"], ["-h"])
+            return "allow" if only_help else "ask"
         if verb in ("comment", "review"):
             return "never"
         if verb in ("close", "reopen") and _comment_flag(a):

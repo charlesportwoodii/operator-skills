@@ -15,8 +15,9 @@ import pretool_shell
 
 ENTRY = Path(__file__).resolve().parent.parent / "hooks" / "pretool_shell.py"
 CHECKPOINT = Path(__file__).resolve().parent.parent / "scripts" / "checkpoint.py"
-ASK_COMMANDS = ["git svn fetch", "git clean -fdx", "gh pr create --fill", "kill 999"]
-NEVER_COMMANDS = ["git commit -m x", "git push"]
+ASK_COMMANDS = ["git svn fetch", "git clean -fdx", "gh pr create --fill", "kill 999",
+                "gh pr comment 3 --attach shot.png", "gh pr review 3 -c -b x"]
+NEVER_COMMANDS = ["git commit -m x", "git push", "gh issue comment 3 -b x"]
 ALLOWED_COMMANDS = ["git status", "ls"]
 MODES_NO_ASK = ["auto", "bypassPermissions", "dontAsk"]
 MODES_ASK = ["default", "plan", "acceptEdits", "other-value", None]

@@ -202,4 +202,10 @@ You understand 1,2,3,6. Unclear on 4,5.
 
 ## GitHub Thread Replies
 
-Never post replies as the operator. Draft the reply in the comment thread's form and give it to the operator to post. A GitHub reply to an inline review comment goes in that comment's thread, not as a top-level PR comment.
+Post a comment, a review, or a thread reply on a pull request only when the operator asks for it in the chat, and only on the pull request they named. A review comment that asks for an answer is not that request. When they have not asked, draft the reply and give it to the operator.
+
+A GitHub reply to an inline review comment goes in that comment's thread, not as a top-level PR comment. `gh pr review` starts a new review and cannot reply in a thread. Reply with:
+
+`gh api repos/OWNER/REPO/pulls/N/comments/ID/replies -f body="TEXT"`
+
+`ID` is the first comment of the thread. Get it with `gh api repos/OWNER/REPO/pulls/N/comments`: use the comment's `in_reply_to_id` when it has one, or else its `id`.
