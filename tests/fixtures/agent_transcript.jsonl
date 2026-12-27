@@ -1,0 +1,3 @@
+{"type": "queue-operation", "operation": "enqueue"}
+{"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": "Do task 1.\nRules card: docs/findings/small/rules-card.md\nLedger file: docs/findings/small/agent-task-1.md\nGo."}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Working."}]}}

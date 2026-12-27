@@ -1,0 +1,13 @@
+{
+  "name": "sidekick-local",
+  "description": "Local marketplace for the sidekick plugin",
+  "owner": { "name": "operator" },
+  "plugins": [
+    {
+      "name": "sidekick",
+      "description": "Sidekick planner and executor skills",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "sidekick",
+  "description": "Sidekick planner and executor skills, acting for the operator: forked from superpowers 7.0.2, rebuilt on the operator's rules (no commits by Claude, private checkpoints, proof as done, monitored subagents).",
+  "version": "0.1.0",
+  "license": "BSD-3-Clause AND MIT"
+}
