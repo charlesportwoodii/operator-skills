@@ -29,6 +29,7 @@ When multiple skills apply, process skills come first — they set the approach,
 
 - "Let's build X" → sidekick:brainstorming first, then implementation skills.
 - "Fix this bug" → sidekick:systematic-debugging first, then domain skills.
+- A report, findings, a spec, a guide or an artifact for the operator to read → sidekick:writing-folium-notes, before you write the file. Give a subagent that writes one the path of that skill.
 
 ## Red Flags
 

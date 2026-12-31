@@ -229,17 +229,26 @@ order, and brainstorm them one at a time.
 ## The Written Design
 
 Write a plain document a talented builder in the domain could plan
-from without going back to your human partner. Cover:
+from without going back to your human partner. They read it in Folium, so
+use sidekick:writing-folium-notes for how it looks. It opens with:
+
+1. what gets built and why, in one to three sentences
+2. a callout with what they must decide or check, while something is open
+3. a picture of the result: a mockup of the screen, page or layout they
+   settled on, or a diagram of the parts or steps when there is nothing to
+   look at. Text sketches from the conversation become a real picture here.
+
+Then cover:
 
 - intent and the why
 - goals, non-goals, anti-goals
 - constraints
-- approaches (above)
+- approaches (above), as a table with one row for each and the picked one marked
 - the parts of the how they decided, as they decided them
 - what's left to the builder
 
 For a small change, the short design covers the same points in a line
-or two each and goes straight to your human partner, without the
+or two each, needs a picture only if the change can be seen, and goes straight to your human partner, without the
 builder check.
 
 **Where it goes:** in a software repo,

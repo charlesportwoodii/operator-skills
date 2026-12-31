@@ -44,7 +44,9 @@ Create a todo per step. Steps 5–7 run only on their stated condition.
 4. **Report.** Fill every section of `templates/report.md` in order, write
    it to the workspace, show it, and give the path. Check what cited content
    actually proves and preserve the supporting case; a symlink alias is not a
-   redundant copy.
+   redundant copy. Keep the sections of the template, and run
+   `python "${CLAUDE_PLUGIN_ROOT}/scripts/folium_check.py" <report path>`:
+   your partner reads the report in Folium.
 5. **GitHub issues** - only if the operator asks. Target the plugin's own
    repo, never an upstream repo. When the operator asks and
    report §7 says possible or likely, search open and closed issues for the

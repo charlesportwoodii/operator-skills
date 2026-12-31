@@ -96,6 +96,18 @@ Global constraints: [exact values and limits from the spec, or "see below"]
 
 **Tech Stack:** [Key technologies/libraries]
 
+## At a glance
+
+[The part the operator reads to approve the plan. Write it last, with
+sidekick:writing-folium-notes. In this order:
+1. A callout with what the operator must decide or do: an open choice, or
+   the number of operator proofs and what they are. None: no callout.
+2. A picture, when the plan has four or more tasks: a diagram of the parts
+   and what changes in each, or of the order of the phases. Reuse the
+   mockup of the spec when the plan builds something to look at.
+3. A table with one row for each phase, or for each task when there are no
+   phases: | Phase | What works after it | Tasks | Proof |]
+
 ## Global constraints
 
 [The spec's project-wide requirements — version floors, dependency limits,
@@ -225,6 +237,8 @@ python -c "import sys; sys.path.insert(0, r'${CLAUDE_PLUGIN_ROOT}/scripts'); fro
 ```
 
 Expect `missing header keys: []` and one line per task, each with at least one box and an artifact or a test. A task that is missing from the list has a heading the parser does not read. Fix the plan and run it again.
+
+**8. Folium check:** The operator reads the plan in Folium. Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/folium_check.py" <plan path>` and fix each problem. The header lines, the task headings, the boxes and the Proof lines keep their exact form.
 
 If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
 

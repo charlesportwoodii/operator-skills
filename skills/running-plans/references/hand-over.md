@@ -22,7 +22,7 @@ If any task still awaits the operator, the plan cannot be marked done. List each
 
 ## 4. The summary file
 
-Write `docs/findings/<plan-slug>/hand-over.md`. It holds:
+Use sidekick:writing-folium-notes: the operator reads this file. Open with what was built and what the operator must do now, and show the proof screenshots of what can be seen. Write `docs/findings/<plan-slug>/hand-over.md`. It holds:
 
 - The changed files, from the checkpoint diff stat (base to latest).
 - Each task's proof paths and the one-line `Observed:` summary.

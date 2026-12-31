@@ -167,6 +167,7 @@ The full name of each skill starts with `sidekick:`.
 | `receiving-code-review` | Handles review comments. Checks that each one is correct before changing code. |
 | `verification-before-completion` | Runs the check and reads the output before saying "it works". |
 | `working-note` | Keeps a short list of things only you can check or decide. Needs a [Herdr](#working-note-and-herdr) terminal. |
+| `writing-folium-notes` | Makes reports, guides and artifacts as Folium notes that are easy to read: the answer first, then pictures, tables and live pages. |
 | `diagnosing-sessions` | Finds out why a session went wrong, took too long, or cost too much. Reads transcripts and cites the lines. |
 | `writing-skills` | Creates, changes, and tests skills. |
 | `using-sidekick` | Loads by itself at session start. You do not call it. |
@@ -303,6 +304,7 @@ Claude runs these. You can also run them yourself from inside the repo, with `py
 | `liveness.py PLAN` | Says which agents are alive, dead, or finished. |
 | `streams.py new`, `list`, `end` | The code behind the stream commands. |
 | `working_note.py path`, `make` | Finds or makes the working note. |
+| `folium_check.py NOTE` | Finds what Folium would show as raw text or not at all: HTML, Mermaid, broken links, pages that need the network. |
 
 ## Where files go
 
@@ -382,7 +384,7 @@ In files that hold both, the original parts stay under MIT, and the changes are 
 | Origin | Files |
 |---|---|
 | From Superpowers, unchanged or with changes | `skills/`, except the new files listed below; `hooks/run-hook.cmd`, `hooks/session-start`, and `hooks/hooks.json` |
-| New | `skills/streams/`, `skills/working-note/`, `skills/running-plans/references/`, and the `recovery.md` and `researcher.md` templates in `skills/running-plans/templates/`; `agents/`, `commands/`, `rules/`, `scripts/`, `tests/`; all Python files in `hooks/` |
+| New | `skills/streams/`, `skills/working-note/`, `skills/writing-folium-notes/`, `skills/running-plans/references/`, and the `recovery.md` and `researcher.md` templates in `skills/running-plans/templates/`; `agents/`, `commands/`, `rules/`, `scripts/`, `tests/`; all Python files in `hooks/` |
 
 `skills/running-plans/` is based on the Superpowers skills `subagent-driven-development` and `executing-plans`. `skills/diagnosing-sessions/` is based on `diagnosing-superpowers`.
 
